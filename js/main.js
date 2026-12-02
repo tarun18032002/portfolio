@@ -8,7 +8,6 @@
   var drawer = document.getElementById('drawer');
   var progress = document.getElementById('progress');
   var totop = document.querySelector('.totop');
-  var hireFab = document.querySelector('.hire-fab');
   var finePointer = window.matchMedia('(pointer: fine)').matches;
   var photo = document.getElementById('photo');
   var photoImg = document.getElementById('photoImg');
@@ -54,7 +53,6 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     nav.classList.toggle('nav--stuck', y > 40);
     totop.classList.toggle('show', y > window.innerHeight);
-    if (hireFab) hireFab.classList.toggle('show', y > window.innerHeight * 0.8);
     progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -140,7 +138,7 @@
     'RAG that returns the right document',
     'MCP servers 80% of my team builds on',
     'guardrails an agent cannot talk past',
-    'LangGraph · LlamaIndex · FastMCP'
+    'LangGraph · LangChain · LlamaIndex · FastMCP'
   ];
 
   if (typed) {
@@ -357,7 +355,7 @@
     });
 
     /* ---- buttons pull toward the cursor ---- */
-    document.querySelectorAll('.btn, .footer__cta, .hire-fab').forEach(function (el) {
+    document.querySelectorAll('.btn, .footer__cta').forEach(function (el) {
       var strength = el.classList.contains('footer__cta') ? 0.12 : 0.3;
       el.addEventListener('mousemove', function (e) {
         var r = el.getBoundingClientRect();
@@ -378,19 +376,21 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
   }
-  var copyBtn = document.getElementById('copyEmail');
-  if (copyBtn) {
+  document.querySelectorAll('[data-copy]').forEach(function (copyBtn) {
     copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy');
+      var message = copyBtn.getAttribute('data-toast') || 'Copied';
+      var fallback = copyBtn.getAttribute('data-fallback');
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(EMAIL).then(
-          function () { showToast('Email copied — ' + EMAIL); },
-          function () { window.location.href = 'mailto:' + EMAIL; }
+        navigator.clipboard.writeText(value).then(
+          function () { showToast(message); },
+          function () { if (fallback) window.location.href = fallback; }
         );
-      } else {
-        window.location.href = 'mailto:' + EMAIL;
+      } else if (fallback) {
+        window.location.href = fallback;
       }
     });
-  }
+  });
 
   /* ---- contact form: Web3Forms, posted with fetch so the page never navigates away ---- */
   var form = document.getElementById('contactForm');

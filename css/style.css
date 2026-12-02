@@ -95,6 +95,15 @@ a{color:inherit}
   transition:width .35s var(--ease);
 }
 .nav__links a:hover::after{width:100%}
+.nav__call{
+  display:inline-flex;align-items:center;flex:none;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  text-decoration:none;text-transform:uppercase;white-space:nowrap;
+  padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;
+  transition:background .3s var(--ease),transform .3s var(--ease);
+}
+.nav__call:hover{background:var(--ink);transform:translateY(-1px)}
+.nav__call-short{display:none}
 
 .nav__burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
 .nav__burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:transform .3s var(--ease)}
@@ -210,6 +219,7 @@ a{color:inherit}
   transform:skewX(-20deg);animation:shine 3.2s var(--ease) infinite;
 }
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn--call{letter-spacing:.08em;font-weight:700}
 .btn--ghost{background:transparent;color:var(--ink)}
 .btn--ghost:hover{color:#fff}
 .btn--wide{width:100%}
@@ -301,7 +311,8 @@ a{color:inherit}
   width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg);
 }
 .case__list strong{color:var(--ink)}
-.case__links{margin:22px 0 0}
+.case__links{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn--repo{font-weight:700}
 
 /* ================= DEEP DIVE ================= */
 .deep{
@@ -422,7 +433,7 @@ a{color:inherit}
 .project h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.2vw,42px);margin:0;letter-spacing:.01em}
 .project p{grid-column:2;margin:0;font-size:14px;color:var(--dark-soft);max-width:60ch}
 .project a{
-  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-decoration:none;
+  font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.16em;text-decoration:none;
   border:1px solid var(--dark-line);padding:12px 18px;border-radius:4px;white-space:nowrap;
   transition:background .3s,color .3s,border-color .3s;
 }
@@ -484,6 +495,12 @@ a{color:inherit}
 /* ================= CONTACT ================= */
 .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px)}
 .contact__info{display:flex;flex-direction:column;gap:28px}
+.contact__phone{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.contact__number{
+  font-family:Anton,sans-serif;font-size:clamp(36px,5vw,56px);line-height:.9;
+  text-decoration:none;letter-spacing:.01em;color:var(--ink);
+}
+.contact__number:hover{color:var(--accent)}
 .contact__label{margin:0 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink-soft)}
 .contact__info p{margin:0;font-size:17px;word-break:break-word}
 .contact__socials{display:flex;gap:18px}
@@ -519,6 +536,12 @@ a{color:inherit}
   transition:color .35s var(--ease),transform .35s var(--ease);
 }
 .footer__cta:hover{color:var(--accent);transform:scale(1.02)}
+.footer__phone{margin:16px 0 0}
+.footer__phone a{
+  font-family:var(--mono);font-size:clamp(16px,2vw,22px);letter-spacing:.12em;
+  color:var(--dark-ink);text-decoration:none;
+}
+.footer__phone a:hover{color:var(--accent)}
 .footer__small{margin:40px 0 0;font-family:var(--mono);font-size:11px;color:var(--dark-soft)}
 
 .totop{
@@ -706,7 +729,19 @@ a{color:inherit}
 .snap__k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);margin-bottom:10px}
 .snap__card p{margin:0;font-size:15px;line-height:1.55}
 .snap__card strong{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--accent);margin-right:4px}
-.snap__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,4vw,44px)}
+.snap__call{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:clamp(28px,4vw,44px);padding:22px 26px;
+  background:var(--ink);color:var(--bg);border-radius:14px;
+}
+.snap__call .snap__k{color:#f0a35e;margin:0}
+.snap__number{
+  display:block;margin-top:6px;
+  font-family:Anton,sans-serif;font-size:clamp(34px,4.4vw,56px);line-height:.95;
+  color:#fff;text-decoration:none;letter-spacing:.01em;
+}
+.snap__number:hover{color:#f0a35e}
+.snap__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 
 /* ================= EXTRA MOTION ================= */
 .impact__item{transition:background .4s var(--ease),transform .5s var(--ease)}
@@ -732,18 +767,6 @@ a{color:inherit}
 }
 .job.in::before{transform:scaleY(1)}
 
-/* floating hire button */
-.hire-fab{
-  position:fixed;right:72px;bottom:20px;z-index:90;
-  display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;
-  border-radius:999px;text-decoration:none;
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--accent);color:#fff;box-shadow:0 14px 30px -12px rgba(216,80,47,.8);
-  opacity:0;pointer-events:none;transform:translateY(10px);
-  transition:opacity .3s,transform .3s var(--ease),background .3s;
-}
-.hire-fab.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-.hire-fab:hover{background:var(--ink)}
 
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:150;
@@ -774,8 +797,12 @@ a{color:inherit}
   .case__col p,.case__list li{max-width:70ch}
 }
 @media (max-width:900px){
+  .nav{gap:8px;padding-left:16px;padding-right:16px}
   .nav__links{display:none}
-  .nav__hire{margin:0 0 0 auto}
+  .nav__hire{margin:0 0 0 auto;padding:7px 10px}
+  .nav__call{padding:8px 12px}
+  .nav__call-long{display:none}
+  .nav__call-short{display:inline}
   .nav__burger{display:block;margin-left:8px}
   .hero__scroll{display:none}
   .hero{padding-top:100px}
@@ -815,6 +842,5 @@ a{color:inherit}
   .loop li span{padding:4px 8px;font-size:10px}
   .nav__hire-long{display:none}
   .nav__hire-short{display:inline}
-  .hire-fab{right:auto;left:20px}
   .snap__cta .btn{flex:1 1 100%;text-align:center}
 }
